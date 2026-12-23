@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Home page, Cousins Parts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+<div id="app"></div>
+<template id="page">
+<div class="pg {{ pgCls }}" ref="{{ rootRef }}">
+<a class="skip" href="#picks">Skip to products</a>
+
+<div class="ann">
+  <div class="wrap annin">
+    <a href="#contact" class="annl">Help and contact</a>
+    <div class="annm" aria-live="off"><span key="{{ annKey }}" class="annt">{{ ann }}</span></div>
+    <div class="vat" role="group" aria-label="Show prices">
+      <button type="button" class="{{ vatInc }}" aria-pressed="{{ incVat }}" onClick="{{ setInc }}">Inc. VAT</button>
+      <button type="button" class="{{ vatEx }}" aria-pressed="{{ exVat }}" onClick="{{ setEx }}">Ex. VAT</button>
+    </div>
+  </div>
+</div>
+
+<header class="hd">
+  <div class="wrap hd1">
+    <button type="button" class="ib menu" aria-label="Open departments" aria-expanded="{{ menuOpen }}" onClick="{{ toggleMenu }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h12"></path></svg></button>
+    <a class="logo" href="#top" aria-label="Cousins Parts, home"><i></i><b>COUSINS</b><span>PARTS</span><i></i></a>
+    <a class="tel" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.8a12 12 0 0 0 5.700 5.700L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"></path></svg><span>Parts desk<br><b>[PHONE NUMBER]</b></span></a>
+    <form class="sr" role="search" onSubmit="{{ noSubmit }}">
+      <label for="q" class="vh">Search by part number, barcode or name</label>
+      <input id="q" type="search" autocomplete="off" ref="{{ qRef }}" value="{{ q }}" onChange="{{ onQ }}" placeholder="Search by part number, barcode or name">
+      <button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"></circle><path d="m15.500 15.500 5.500 5.500"></path></svg></button>
+      <sc-if value="{{ hasQ }}">
+        <div class="sg">
+          <sc-for list="{{ hits }}" as="h">
+            <div class="sgr"><img src="{{ h.img }}" alt="" width="52" height="52"><div><b>{{ h.name }}</b><small>{{ h.no }} · {{ h.stock }}</small></div><strong>{{ h.price }}</strong><button type="button" class="bt or sm" onClick="{{ h.add }}" aria-label="{{ h.addLabel }}">Add</button></div>
+          </sc-for>
+          <sc-if value="{{ noHits }}"><p class="sgn">No match for that. <a href="#find">Ask us to find it</a> and we will check with the supplier.</p></sc-if>
+        </div>
+      </sc-if>
+    </form>
+    <div class="hdr">
+      <a class="ib" href="#account" aria-label="Your account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c.6-4.500 3.800-7 8-7s7.400 2.500 8 7"></path></svg></a>
+      <button type="button" class="bk" ref="{{ bkRef }}" onClick="{{ openCart }}" aria-label="{{ cartLabel }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18l-2 11H5L3 9zM8 9l3-6M16 9l-3-6"></path></svg><span><small>{{ countText }}</small><b>{{ total }}</b></span></button>
+    </div>
+  </div>
+  <div class="wrap hd2">
+    <button type="button" class="dpb" aria-expanded="{{ menuOpen }}" onClick="{{ toggleMenu }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"></path></svg>All departments<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+    <nav aria-label="Main"><a href="#brands">Brands</a><a href="#jobs">Shop by job</a><a href="#kit">Repair kits</a><a href="#delivery">Delivery</a><a href="#delivery">Returns</a><a href="#contact">Contact</a></nav>
+    <div class="hd2r"><a class="bt gh sm" href="#account">Track an order</a><a class="bt wh sm" href="#quick">Quick order</a></div>
+  </div>
+  <div class="wrap dpw"><div class="dp {{ dpCls }}">
+    <sc-for list="{{ menu }}" as="m"><a href="#picks" onClick="{{ m.go }}"><img src="{{ m.img }}" alt="" width="40" height="40"><span>{{ m.name }}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></a></sc-for>
+  </div></div>
+</header>
+
+<main id="top">
+<section class="hero" aria-roledescription="carousel" aria-label="Featured">
+  <div class="sl {{ s0 }}" aria-hidden="{{ h0 }}">
+    <img class="slbg" src="img/hero1.webp" alt="Mechanic repairing the hub of a tractor in a farm workshop">
+    <div class="wrap slw"><div class="slc">
+      <h1><span class="ln"><span>Parts to get your</span></span><span class="ln"><span>machine back</span></span><span class="ln"><span>to work</span></span></h1>
+      <p>Filters, bearings, belts, hydraulics and PTO parts for farm, garden and plant machinery. See the price, the stock and the delivery day on every part.</p>
+      <div class="bts"><a class="bt or" href="#picks">Shop all parts</a><a class="bt wh" href="#quick">Paste a parts list</a></div>
+    </div></div>
+  </div>
+  <div class="sl s2 {{ s1 }}" aria-hidden="{{ h1 }}">
+    <canvas class="hcv" ref="{{ cv1 }}" width="1100" height="570" role="img" aria-label="Wheel hub coming apart into seal, bearings, nut and cap"></canvas>
+    <div class="wrap slw"><div class="slc">
+      <h2><span class="ln"><span>Rebuild the hub</span></span><span class="ln"><span>in one order</span></span></h2>
+      <p>Seal, both bearings, castle nut and cap, matched and priced together.</p>
+      <div class="bts"><a class="bt or" href="#kit">See the hub kit</a></div>
+    </div></div>
+  </div>
+  <div class="sl {{ s2 }}" aria-hidden="{{ h2 }}">
+    <img class="slbg" src="img/hero3.webp" alt="Tractor ploughing a field at dusk">
+    <div class="wrap slw"><div class="slc">
+      <h2><span class="ln"><span>Order by 4pm,</span></span><span class="ln"><span>delivered next</span></span><span class="ln"><span>working day</span></span></h2>
+      <div class="cd" role="timer" aria-label="Time left to order"><span><b>{{ cdD }}</b>days</span><span><b>{{ cdH }}</b>hours</span><span><b>{{ cdM }}</b>mins</span><span><b>{{ cdS }}</b>secs</span></div>
+      <p>Order in-stock parts before the clock runs out and they arrive {{ dday }}.</p>
+      <div class="bts"><a class="bt or" href="#picks">Shop in-stock parts</a></div>
+    </div></div>
+  </div>
+  <div class="hctl"><button type="button" class="pz" aria-label="{{ pzLabel }}" onClick="{{ togglePause }}"><sc-if value="{{ playing }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"></path></svg></sc-if><sc-if value="{{ paused }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"></path></svg></sc-if></button>
+    <sc-for list="{{ dots }}" as="d"><button type="button" class="dot {{ d.cls }}" aria-label="{{ d.label }}" onClick="{{ d.go }}"><i onAnimationEnd="{{ d.end }}"></i></button></sc-for>
+  </div>
+</section>
+
+<section class="wrap tr" id="delivery" aria-label="Delivery, returns, payment and help">
+  <div><svg viewBox="0 0 32 32" aria-hidden="true"><g class="van"><path d="M2 8h17v14H2zM19 13h6l5 5v4H19z"></path><circle cx="8" cy="23" r="3"></circle><circle cx="24" cy="23" r="3"></circle></g></svg><p><b>Free delivery over £100</b>Next working day on stocked parts</p></div>
+  <div><svg viewBox="0 0 32 32" aria-hidden="true"><g class="ret"><path d="M6 12h14a7 7 0 0 1 0 14H10M11 6l-6 6 6 6"></path></g></svg><p><b>14 days to return</b>Start a return from your account</p></div>
+  <div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 14h20v14H6z"></path><path class="shk" d="M10 14v-4a6 6 0 0 1 12 0v4"></path><path d="M16 19v4"></path></svg><p><b>Secure payment</b>Card, Apple Pay or Google Pay</p></div>
+  <div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 18v-2a11 11 0 0 1 22 0v2M5 18h5v8H7a2 2 0 0 1-2-2zM27 18h-5v8h3a2 2 0 0 0 2-2zM25 26c0 2-3 3-7 3"></path></svg><p><b>Ask the parts desk</b>Tell us the machine and the part</p></div>
+</section>
+
+<section class="sec wrap" id="departments">
+  <div class="sh"><h2>Shop by department</h2><p>Farm, garden, plant and workshop, with the same stock and price checks across all six.</p></div>
+  <div class="ac">
+    <sc-for list="{{ depts }}" as="d">
+      <a class="acp {{ d.cls }}" href="#picks" onMouseEnter="{{ d.on }}" onFocus="{{ d.on }}" onClick="{{ d.go }}"><img src="{{ d.img }}" alt="" loading="lazy"><span class="acl">{{ d.name }}</span><span class="acx"><strong>{{ d.name }}</strong><em>{{ d.text }}</em><u>Shop {{ d.short }}</u></span></a>
+    </sc-for>
+  </div>
+</section>
+
+<section class="sec wrap" id="picks">
+  <div class="sh"><h2>Parts people replace most</h2><p>Add straight to your basket from here. Prices follow the VAT switch at the top of the page.</p></div>
+  <div class="tabs" role="tablist" aria-label="Product groups">
+    <sc-for list="{{ tabs }}" as="t"><button type="button" role="tab" aria-selected="{{ t.sel }}" class="{{ t.cls }}" onClick="{{ t.go }}"><span>{{ t.name }}</span></button></sc-for>
+  </div>
+  <div class="pr">
+    <a class="promo" href="#jobs"><img src="img/promo.webp" alt="Man grinding metal at a workshop bench"><span><b>Not sure what the job needs?</b><em>Start from the job and we list the parts.</em><u class="bt or sm">Shop by job</u></span></a>
+    <sc-for list="{{ picks }}" as="p">
+      <article class="pc" key="{{ p.key }}" style="animation-delay: {{ p.delay }}">
+        <div class="pi"><img src="{{ p.img }}" alt="{{ p.name }}" loading="lazy" width="300" height="300"></div>
+        <small>{{ p.no }}</small><h3>{{ p.name }}</h3>
+        <p class="st {{ p.stCls }}"><i></i>{{ p.stock }}<em>{{ p.eta }}</em></p>
+        <div class="pf"><strong>{{ p.price }}</strong><button type="button" class="ad {{ p.adCls }}" onClick="{{ p.add }}" aria-label="{{ p.addLabel }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M12 5v14M5 12h14"></path><path class="tk" d="m5 13 5 5L20 7"></path></svg></button></div>
+      </article>
+    </sc-for>
+  </div>
+</section>
+
+<section class="band">
+  <img class="bbg" src="img/tractor.webp" alt="" loading="lazy">
+  <div class="wrap bin">
+    <div class="ov"><img src="img/mech.webp" alt="Mechanic leaning into an engine bay" loading="lazy"><img src="img/eng1.webp" alt="Hands tightening a bolt on an engine" loading="lazy"></div>
+    <div class="bt1"><h2>No surprises after you have paid</h2><p>Every price and stock level comes from the supplier's own system. We ask again when you reach the checkout, so you are not charged for a part that has just sold out.</p>
+      <dl><div><dt>Parts in the catalogue</dt><dd>25,000</dd></div><div><dt>Stock checks before you pay</dt><dd>2</dd></div><div><dt>Days to change your mind</dt><dd>14</dd></div></dl>
+      <a class="bt or" href="#delivery">How ordering works</a></div>
+  </div>
+</section>
+<div class="mq" aria-hidden="true"><div><span>Bearings</span><span>Filters</span><span>PTO shafts</span><span>V-belts</span><span>Hydraulic hoses</span><span>Mower blades</span><span>Roller chain</span><span>Hitch pins</span><span>Work lights</span></div><div><span>Bearings</span><span>Filters</span><span>PTO shafts</span><span>V-belts</span><span>Hydraulic hoses</span><span>Mower blades</span><span>Roller chain</span><span>Hitch pins</span><span>Work lights</span></div></div>
+
+<section class="sec wrap" id="kit">
+  <div class="sh"><h2>Wheel hub rebuild kit</h2><p>Tap a number to see where each part sits. Untick anything you already have.</p></div>
+  <div class="kt">
+    <div class="kv {{ kvCls }}" ref="{{ kvRef }}">
+      <div class="cvw">
+      <canvas ref="{{ cv2 }}" width="1100" height="570" role="img" aria-label="Exploded view of a wheel hub: seal, inner bearing, hub, outer bearing, washer, castle nut and cap"></canvas>
+      <sc-for list="{{ kit }}" as="k"><button type="button" class="hs {{ k.hCls }}" style="left: {{ k.x }}; top: {{ k.y }}" onMouseEnter="{{ k.hov }}" onFocus="{{ k.hov }}" onClick="{{ k.hov }}" aria-label="{{ k.where }}">{{ k.n }}</button></sc-for>
+      </div>
+      <p class="kn">{{ kitNote }}</p>
+      <button type="button" class="bt gh sm kb" onClick="{{ toggleHub }}">{{ hubText }}</button>
+    </div>
+    <div class="kl">
+      <sc-for list="{{ kit }}" as="k">
+        <label class="kr {{ k.rCls }}" onMouseEnter="{{ k.hov }}"><input type="checkbox" checked="{{ k.on }}" onChange="{{ k.toggle }}"><span class="cb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 5 5L20 7"></path></svg></span><b class="kno">{{ k.n }}</b><span class="knm">{{ k.name }}<small>{{ k.no }} · In stock</small></span><strong>{{ k.price }}</strong></label>
+      </sc-for>
+      <div class="kf"><span>Kit total, {{ vatWord }}</span><strong>{{ kitTotal }}</strong></div>
+      <button type="button" class="bt or full" onClick="{{ addKit }}" disabled="{{ kitEmpty }}">{{ kitBtn }}</button>
+    </div>
+  </div>
+</section>
+
+<section class="wrap two">
+  <div class="bn"><img src="img/old.webp" alt="" loading="lazy"><div><h2>Got an old part number?</h2><p>Type it in. If the part has been replaced, we show you the current one.</p><button type="button" class="bt wh" onClick="{{ focusQ }}">Search an old number</button></div></div>
+  <div class="bn" id="find"><img src="img/find.webp" alt="" loading="lazy"><div><h2>Can't find the part?</h2><p>Send us the machine and what you know about the part. We will look for it and email you.</p><a class="bt or" href="#contact">Ask us to find it</a></div></div>
+</section>
+
+<section class="say" ref="{{ sayRef }}"><div class="wrap"><p><sc-for list="{{ words }}" as="w"><span style="--i: {{ w.i }}">{{ w.t }} </span></sc-for></p><a class="bt dk" href="#departments">Find your part</a></div></section>
+
+<section class="sec wrap qo" id="quick">
+  <div class="ql">
+    <h2>Paste your parts list</h2>
+    <p>One part number per line, with a quantity if you need more than one. We match the list and price it in one go.</p>
+    <label for="ql">Part numbers and quantities</label>
+    <textarea id="ql" rows="6" spellcheck="false" value="{{ list }}" onChange="{{ onList }}"></textarea>
+    <div class="bts"><button type="button" class="bt dk" onClick="{{ runList }}">Check these parts</button><button type="button" class="bt ol" onClick="{{ addList }}" disabled="{{ listEmpty }}">{{ listBtn }}</button></div>
+    <p class="qm" role="status">{{ listMsg }}</p>
+  </div>
+  <div class="qg">
+    <sc-for list="{{ qcards }}" as="c">
+      <div class="qc {{ c.cls }}" style="transition-delay: {{ c.delay }}"><div class="qi"><img src="{{ c.img }}" alt="" loading="lazy" width="220" height="220"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 5 5L20 7"></path></svg></i></div><small>{{ c.no }}</small><b>{{ c.name }}</b><div><span>{{ c.qty }}</span><strong>{{ c.price }}</strong></div></div>
+    </sc-for>
+  </div>
+</section>
+
+<section class="sec" id="jobs">
+  <div class="wrap shr"><div class="sh"><h2>Start from the job</h2><p>The parts that usually go with it, on one list.</p></div><div class="ar"><button type="button" class="ib" aria-label="Previous jobs" onClick="{{ jobPrev }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"></path></svg></button><button type="button" class="ib" aria-label="Next jobs" onClick="{{ jobNext }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></button></div></div>
+  <div class="jb" ref="{{ jobRef }}" tabindex="0" aria-label="Jobs">
+    <article class="j g"><img src="img/hay.webp" alt="Round baler working in a hay field" loading="lazy"><div><h3>Hay and silage</h3><ul><li>Spring tines</li><li>PTO shafts and guards</li><li>Roller chain</li><li>Bearings</li></ul><a class="bt or sm" href="#picks">Shop hay parts</a></div></article>
+    <article class="j m"><img src="img/service.webp" alt="Mechanic working on a cylinder head" loading="lazy"><div><h3>Engine service</h3><ul><li>Oil and air filters</li><li>Drive belts</li><li>Grease cartridges</li><li>Starter batteries</li></ul><a class="bt dk sm" href="#picks">Shop service parts</a></div></article>
+    <article class="j o"><img src="img/mow.webp" alt="Ride-on mower parked on a lawn" loading="lazy"><div><h3>First cut of the year</h3><ul><li>Mower blades</li><li>Spark plugs</li><li>Deck belts</li><li>Air filters</li></ul><a class="bt dk sm" href="#picks">Shop mower parts</a></div></article>
+    <article class="j g"><img src="img/plant.webp" alt="Digger arm and bucket" loading="lazy"><div><h3>Digger upkeep</h3><ul><li>Hydraulic hoses</li><li>Couplings</li><li>Pins and clips</li><li>Work lights</li></ul><a class="bt or sm" href="#picks">Shop digger parts</a></div></article>
+  </div>
+</section>
+
+<section class="sec wrap" id="parts">
+  <div class="sh"><h2>Go straight to the part</h2></div>
+  <div class="gr"><sc-for list="{{ lineup }}" as="l"><a href="#picks"><img src="{{ l.img }}" alt="" loading="lazy" width="160" height="160"><span>{{ l.name }}</span></a></sc-for></div>
+</section>
+
+<section class="sec wrap">
+  <div class="sh"><h2>Stock up the workshop</h2></div>
+  <div class="mo">
+    <a class="mt a" href="#picks"><img src="img/tall.webp" alt="Tractor pulling a harrow" loading="lazy"><span><span class="cds" aria-hidden="true"><b>{{ cdH2 }}h</b><b>{{ cdM }}m</b><b>{{ cdS }}s</b></span><strong>Order now for {{ dday }}</strong><em>Time left for next working day delivery on stocked parts.</em><u class="bt or sm">Shop in-stock parts</u></span></a>
+    <a class="mt b" href="#picks"><img src="img/wide.webp" alt="" loading="lazy"><span><strong>Hoses and couplings</strong><em>Made-up hoses and quick-release couplings for loaders, tippers and diggers.</em><u class="bt wh sm">Shop hydraulics</u></span></a>
+    <a class="mt c" href="#picks"><img src="img/grind.webp" alt="Man grinding metal at a bench grinder" loading="lazy"><span><strong>Grinding and cutting</strong><u class="bt wh sm">Shop workshop</u></span></a>
+    <a class="mt d" href="#picks"><img src="img/weld.webp" alt="Welder at work in a shed" loading="lazy"><span><strong>Welding</strong><u class="bt wh sm">Shop welding</u></span></a>
+  </div>
+</section>
+
+<section class="nl">
+  <div class="nlt"><h2>Part offers and service reminders by email</h2><p>One email a month. Unsubscribe from any of them.</p>
+    <form onSubmit="{{ subNews }}"><label for="em">Email address</label><div><input id="em" type="email" required placeholder="name@example.co.uk"><button type="submit" class="bt dk">Sign up</button></div><p role="status">{{ newsMsg }}</p></form></div>
+  <img src="img/news.webp" alt="Farmer in a straw hat sitting on a red tractor" loading="lazy">
+</section>
+
+<section class="sec wrap br" id="brands"><div class="sh"><h2>Brands we can supply</h2></div>
+  <ul><li>Kramp</li><li>Vapormatic</li><li>Kverneland</li><li>Kuhn</li><li>John Deere</li><li>Stihl</li><li>Honda</li><li>Briggs &amp; Stratton</li></ul></section>
+</main>
+
+<footer class="ft" id="contact"><div class="wrap">
+  <div class="ftg">
+    <div class="ftb"><a class="logo" href="#top" aria-label="Cousins Parts, back to top"><i></i><b>COUSINS</b><span>PARTS</span><i></i></a><p>An independent UK parts shop for farm, garden and plant machinery.</p><p>[PHONE NUMBER]<br>[EMAIL ADDRESS]<br>[OPENING HOURS]</p></div>
+    <div id="account"><h3>Your order</h3><a href="#account">Track an order</a><a href="#account">Your account</a><a href="#account">Start a return</a><a href="#quick">Quick order</a></div>
+    <div><h3>Help</h3><a href="#delivery">Delivery</a><a href="#delivery">Returns and refunds</a><a href="#find">Ask us to find a part</a><a href="#contact">Contact</a></div>
+    <div><h3>Shop</h3><a href="#departments">Departments</a><a href="#brands">Brands</a><a href="#kit">Repair kits</a><a href="#jobs">Shop by job</a></div>
+    <div><h3>Company</h3><a href="#contact">About us</a><a href="#contact">Terms and conditions</a><a href="#contact">Privacy policy</a><a href="#contact">Cookie policy</a></div>
+  </div>
+  <div class="ftx"><p>© 2026 [COMPANY NAME]. Company number [NUMBER]. VAT number [NUMBER].</p><ul aria-label="Payment methods"><li>Visa</li><li>Mastercard</li><li>Amex</li><li>Apple Pay</li><li>Google Pay</li></ul></div>
+</div></footer>
+
+<img class="fly" ref="{{ flyRef }}" src="img/bearing.webp" alt="" aria-hidden="true">
+<div class="scr {{ cartCls }}" onClick="{{ closeCart }}"></div>
+<aside class="ca {{ cartCls }}" aria-label="Your basket" aria-hidden="{{ cartHidden }}">
+  <div class="cah"><h2>Your basket</h2><button type="button" class="ib" aria-label="Close basket" onClick="{{ closeCart }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"></path></svg></button></div>
+  <div class="fd"><p>{{ freeText }}</p><div><i style="transform: scaleX({{ freePct }})"></i></div></div>
+  <div class="cal">
+    <sc-if value="{{ cartEmpty }}"><p class="cae">Nothing in here yet. Add a part and it shows up with its price and delivery day.</p></sc-if>
+    <sc-for list="{{ lines }}" as="l"><div class="li"><img src="{{ l.img }}" alt="" width="72" height="72"><div><b>{{ l.name }}</b><small>{{ l.no }}</small><div class="qt"><button type="button" aria-label="{{ l.less }}" onClick="{{ l.dec }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path></svg></button><span>{{ l.qty }}</span><button type="button" aria-label="{{ l.more }}" onClick="{{ l.inc }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></div></div><strong>{{ l.sum }}</strong></div></sc-for>
+  </div>
+  <div class="caf"><div><span>Subtotal, {{ vatWord }}</span><strong>{{ total }}</strong></div><button type="button" class="bt or full" onClick="{{ checkout }}" disabled="{{ cartEmpty }}">Go to checkout</button><p role="status">{{ coMsg }}</p></div>
+</aside>
+</div>
+</template>
+<script src="js/preact.min.js"></script>
+<script src="js/runtime.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>
